@@ -4,6 +4,12 @@ import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * unit tests for libraryMenu: the star rating custom feature and the main menu guard rails
+ * (rating over 5, using an option before loading a library, and typing letters instead of a number)
+ *
+ * @author Francine Williams
+ */
 class libraryMenuTest {
 
     //  custom action and star ratings
@@ -64,4 +70,4 @@ class libraryMenuTest {
         // Asserts that the menu's guard rail catches the non-integer text and warns the user
         assertTrue(consoleOutput.contains("Please enter a valid option from the menu."));
     }
-}
+}

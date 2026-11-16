@@ -12,11 +12,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 
-/*
- * Francine Williams
- * CEN 3024 - Software Development 1
- * November 9, 2026
- * TRAGui.java
+/**
  * The Reader's Archive is a digital library manager. The user can create or open a library,
  * add, edit and remove books, sort the library by author's last name, and delete a library.
  * This class is the graphical (Swing) version of the program and contains the main method that
@@ -24,8 +20,12 @@ import javax.swing.table.TableRowSorter;
  * libraryDatabase and the theReadersArchive database), the user types in their own server address, username
  * and password when the program starts. Books are chosen by clicking them in the table instead
  * of typing their ID, and all updates appear in pop ups.
+ *
+ * CEN 3024 - Software Development 1
+ * November 9, 2026
+ *
+ * @author Francine Williams
  */
-
 public class TRAGui {
     // GUI colour scheme
     private static final Color blushPink = new Color(255, 209, 227);
@@ -77,6 +77,11 @@ public class TRAGui {
 
     // ------------------------------------------------------
 
+    /**
+     * builds the main window: the pink header, the toolbar with the library name and buttons,
+     * the library table and the book count under it, and closes the database connection when
+     * the window is closed
+     */
     public TRAGui() {
         library = new libraryDatabase();
 
@@ -132,13 +137,11 @@ public class TRAGui {
 
     // ------------------------------------------------------
 
-    /*
-     * method: buildHeader
-     * parameters: none
-     * return: JPanel
-     * purpose: builds the pink banner at the top of the window with the title and sub-title
+    /**
+     * builds the pink banner at the top of the window with the title and sub-title
+     *
+     * @return the pink banner
      */
-
     private JPanel buildHeader() {
         JPanel header = new JPanel(new BorderLayout(16, 0));
         header.setBackground(berryPink);
@@ -159,14 +162,12 @@ public class TRAGui {
         return header;
     }
 
-    /*
-     * method: buildToolbar
-     * parameters: NONE
-     * return: JPanel
-     * purpose: builds the row with the open library name on the left and the buttons in the
-     *          middle of the window, the name wraps onto a second line only when it runs out of space
+    /**
+     * builds the row with the open library name on the left and the buttons in the middle of the
+     * window, the name wraps onto a second line only when it runs out of space
+     *
+     * @return the toolbar row
      */
-
     private JPanel buildToolbar() {
         JPanel toolbar = new JPanel();
         toolbar.setBackground(creamWhite);
@@ -262,14 +263,12 @@ public class TRAGui {
         return toolbar;
     }
 
-    /*
-     * method: buildTable
-     * parameters: NONE
-     * return: JScrollPane
-     * purpose: builds the library table (striped rows, grid lines, star ratings) and sets up
-     *          selecting a book, double-clicking to edit and the delete key to remove
+    /**
+     * builds the library table (striped rows, grid lines, star ratings) and sets up selecting a book,
+     * double-clicking to edit and the delete key to remove
+     *
+     * @return the library table inside a scroll pane
      */
-
     private JScrollPane buildTable() {
         String[] tableColumns = {
                 "ID",
@@ -456,14 +455,14 @@ public class TRAGui {
         return tableScroll;
     }
 
-    /*
-     * method: fixColumnWidth
-     * parameters: int column, Font font, String... widestTexts
-     * return: VOID
-     * purpose: locks a column to the width of its widest text so it doesn't take space from the
-     *          other columns (used for the ID and Rating columns)
+    /**
+     * locks a column to the width of its widest text so it doesn't take space from the other columns
+     * (used for the ID and Rating columns)
+     *
+     * @param column which column is being locked
+     * @param font the font the column uses
+     * @param widestTexts the widest texts the column needs to fit
      */
-
     private void fixColumnWidth(int column, Font font, String... widestTexts) {
         FontMetrics metrics = digitalLibraryTable.getFontMetrics(font);
         String header = String.valueOf(digitalLibraryTable.getColumnModel().getColumn(column).getHeaderValue());
@@ -480,13 +479,11 @@ public class TRAGui {
         tableColumn.setPreferredWidth(width);
     }
 
-    /*
-     * method: buildStatusBar
-     * parameters: NONE
-     * return: JPanel
-     * purpose: builds the plain pink bar along the bottom (updates now appear as pop ups instead)
+    /**
+     * builds the plain pink bar along the bottom (updates now appear as pop ups instead)
+     *
+     * @return the pink status bar
      */
-
     private JPanel buildStatusBar() {
         JPanel statusBar = new JPanel(new BorderLayout());
         statusBar.setBackground(blushPink);
@@ -494,14 +491,13 @@ public class TRAGui {
         return statusBar;
     }
 
-    /*
-     * method: makeButton
-     * parameters: String text
-     * return: JButton
-     * purpose: makes a toolbar button with the app's colours and font, the rounded outline
-     *          is drawn in roundedButtonUI
+    /**
+     * makes a toolbar button with the app's colours and font, the rounded outline is drawn in
+     * roundedButtonUI
+     *
+     * @param text the text on the button
+     * @return the toolbar button
      */
-
     private JButton makeButton(String text) {
         JButton button = new JButton(text);
         button.setBackground(blushPink);
@@ -515,15 +511,13 @@ public class TRAGui {
         return button;
     }
 
-    /*
-     * method: connectToDatabase
-     * parameters: NONE
-     * return: boolean
-     * purpose: asks the user for their MySQL server address, username and password and connects
-     *          to the theReadersArchive database, keeps asking (with what was typed) until it connects
-     *          or the user cancels, returns true if connected
+    /**
+     * asks the user for their MySQL server address, username and password and connects to the
+     * theReadersArchive database, keeps asking (with what was typed) until it connects or the user
+     * cancels, returns true if connected
+     *
+     * @return true if connected
      */
-
     private boolean connectToDatabase() {
         JTextField serverField = new centredTextField(22);
         JTextField usernameField = new centredTextField(22);
@@ -602,14 +596,10 @@ public class TRAGui {
         }
     }
 
-    /*
-     * method: openLibrary
-     * parameters: NONE
-     * return: VOID
-     * purpose: connects to the database first if needed, then lets the user pick an existing
-     *          library or type a new name to create one, and loads it into the table
+    /**
+     * connects to the database first if needed, then lets the user pick an existing library or type a
+     * new name to create one, and loads it into the table
      */
-
     private void openLibrary() {
         if (!library.isDatabaseConnected() && !connectToDatabase()) {
             return;
@@ -661,13 +651,9 @@ public class TRAGui {
         showUpdate("Open Library", (isNewLibrary ? "Created" : "Opened") + " \"" + displayName + "\".");
     }
 
-    /*
-     * method: addBook
-     * parameters: NONE
-     * return: VOID
-     * purpose: shows the book form and saves the new book to the open library in the database
+    /**
+     * shows the book form and saves the new book to the open library in the database
      */
-
     private void addBook() {
         if (!libraryIsOpen()) {
             showUpdate("Add a Book", "Open a library first, then you can add books :)");
@@ -703,14 +689,10 @@ public class TRAGui {
         showUpdate("Book Added", "Added \"" + newBook.getBookTitle() + "\" to your library.");
     }
 
-    /*
-     * method: editSelectedBook
-     * parameters: NONE
-     * return: VOID
-     * purpose: shows the book form filled in with the selected book's details and saves any
-     *          changes to the database
+    /**
+     * shows the book form filled in with the selected book's details and saves any changes to the
+     * database
      */
-
     private void editSelectedBook() {
         bookDetails selectedBook = getSelectedBook();
         if (selectedBook == null) {
@@ -741,13 +723,9 @@ public class TRAGui {
         showUpdate("Book Updated", "Saved changes to \"" + selectedBook.getBookTitle() + "\".");
     }
 
-    /*
-     * method: removeSelectedBook
-     * parameters: NONE
-     * return: VOID
-     * purpose: asks the user to confirm, then removes the selected book from the database
+    /**
+     * asks the user to confirm, then removes the selected book from the database
      */
-
     private void removeSelectedBook() {
         bookDetails selectedBook = getSelectedBook();
         if (selectedBook == null) {
@@ -770,13 +748,9 @@ public class TRAGui {
         showUpdate("Book Removed", "Removed \"" + selectedBook.getBookTitle() + "\" from your library.");
     }
 
-    /*
-     * method: sortLibrary
-     * parameters: NONE
-     * return: VOID
-     * purpose: custom feature: sorts the library alphabetically by author's last name
+    /**
+     * custom feature: sorts the library alphabetically by author's last name
      */
-
     private void sortLibrary() {
         if (!libraryIsOpen() || digitalLibraryModel.getRowCount() == 0) {
             showUpdate("Sort by Author", "This library is empty, add some books to sort it!");
@@ -791,14 +765,10 @@ public class TRAGui {
         showUpdate("Sort by Author", "Sorted by author's last name, A-Z.");
     }
 
-    /*
-     * method: deleteLibrary
-     * parameters: NONE
-     * return: VOID
-     * purpose: asks the user to confirm, then permanently deletes the open library and its
-     *          books from the database
+    /**
+     * asks the user to confirm, then permanently deletes the open library and its books from the
+     * database
      */
-
     private void deleteLibrary() {
         if (!libraryIsOpen()) {
             return;
@@ -825,14 +795,13 @@ public class TRAGui {
         showUpdate("Library Deleted", "Deleted \"" + displayName + "\". Open or create another library to continue.");
     }
 
-    /*
-     * method: showDatabaseError
-     * parameters: String action, SQLException ex
-     * return: VOID
-     * purpose: tells the user what couldn't be done and why, with a clearer message when the
-     *          MySQL driver hasn't been added to the project
+    /**
+     * tells the user what couldn't be done and why, with a clearer message when the MySQL driver
+     * hasn't been added to the project
+     *
+     * @param action what couldn't be done, like "add the book"
+     * @param ex the error from MySQL
      */
-
     private void showDatabaseError(String action, SQLException ex) {
         String reason = ex.getMessage();
         if (reason != null && reason.contains("No suitable driver")) {
@@ -841,14 +810,12 @@ public class TRAGui {
         showUpdate("Database Error", "Could not " + action + ".\n" + reason);
     }
 
-    /*
-     * method: getSelectedBook
-     * parameters: NONE
-     * return: bookDetails
-     * purpose: gets the selected book using its ID from the table (the user never types the ID),
-     *          returns null if no book is selected
+    /**
+     * gets the selected book using its ID from the table (the user never types the ID), returns null
+     * if no book is selected
+     *
+     * @return the selected book OR null if no book is selected
      */
-
     private bookDetails getSelectedBook() {
         int viewRow = digitalLibraryTable.getSelectedRow();
         if (viewRow == -1) {
@@ -866,14 +833,12 @@ public class TRAGui {
         }
     }
 
-    /*
-     * method: selectBookByID
-     * parameters: int bookID
-     * return: VOID
-     * purpose: selects the book with this ID in the table and scrolls to it
-     *          (used after adding or editing so the user can see the book)
+    /**
+     * selects the book with this ID in the table and scrolls to it (used after adding or editing so
+     * the user can see the book)
+     *
+     * @param bookID the 5-digit book ID of the book being selected
      */
-
     private void selectBookByID(int bookID) {
         for (int modelRow = 0; modelRow < digitalLibraryModel.getRowCount(); modelRow++) {
             if (String.valueOf(digitalLibraryModel.getValueAt(modelRow, idColumn)).equals(String.valueOf(bookID))) {
@@ -887,14 +852,10 @@ public class TRAGui {
         }
     }
 
-    /*
-     * method: updateButtonStates
-     * parameters: NONE
-     * return: VOID
-     * purpose: turns buttons on or off: add, sort and delete need an open library,
-     *          edit and remove need a selected book
+    /**
+     * turns buttons on or off: add, sort and delete need an open library, edit and remove need a
+     * selected book
      */
-
     private void updateButtonStates() {
         boolean libraryOpen = libraryIsOpen();
         boolean bookSelected = digitalLibraryTable.getSelectedRow() != -1;
@@ -905,14 +866,17 @@ public class TRAGui {
         removeBookButton.setEnabled(bookSelected);
     }
 
-    /*
-     * method: showPopup
-     * parameters: Object message, String title, int optionType, Object[] buttons, boolean resizable
-     * return: Object
-     * purpose: every pop up goes through here so they all look the same, returns the button that
-     *          was clicked (null if the pop up was closed with the ✕)
+    /**
+     * every pop up goes through here so they all look the same, returns the button that was clicked
+     * (null if the pop up was closed with the ✕)
+     *
+     * @param message what the pop up says (or the form inside it)
+     * @param title the pop up's title
+     * @param optionType which buttons the pop up uses, like JOptionPane.YES_NO_OPTION
+     * @param buttons the button names, or null for the normal ones
+     * @param resizable true if the pop up can be resized
+     * @return the button that was clicked (null if the pop up was closed with the ✕)
      */
-
     private Object showPopup(Object message, String title, int optionType, Object[] buttons, boolean resizable) {
         JOptionPane optionPane = new JOptionPane(message, JOptionPane.PLAIN_MESSAGE, optionType,
                 null, buttons, (buttons == null) ? null : buttons[0]);
@@ -933,37 +897,38 @@ public class TRAGui {
         return optionPane.getValue();
     }
 
-    /*
-     * method: showResizableDialog
-     * parameters: JComponent content, String title, int optionType, Object[] buttons
-     * return: Object
-     * purpose: shows a pop up with a form or picker inside that can be resized by dragging the edges,
-     *          returns the button that was clicked
+    /**
+     * shows a pop up with a form or picker inside that can be resized by dragging the edges, returns
+     * the button that was clicked
+     *
+     * @param content the form or picker inside the pop up
+     * @param title the pop up's title
+     * @param optionType which buttons the pop up uses
+     * @param buttons the button names
+     * @return the button that was clicked
      */
-
     private Object showResizableDialog(JComponent content, String title, int optionType, Object[] buttons) {
         return showPopup(content, title, optionType, buttons, true);
     }
 
-    /*
-     * method: askYesNo
-     * parameters: String question, String title
-     * return: boolean
-     * purpose: asks the user a yes or no question, returns true if yes was clicked
+    /**
+     * asks the user a yes or no question, returns true if yes was clicked
+     *
+     * @param question the yes or no question
+     * @param title the pop up's title
+     * @return true if yes was clicked
      */
-
     private boolean askYesNo(String question, String title) {
         Object choice = showPopup(question, title, JOptionPane.YES_NO_OPTION, null, false);
         return Integer.valueOf(JOptionPane.YES_OPTION).equals(choice);
     }
 
-    /*
-     * method: showUpdate
-     * parameters: String title, String message
-     * return: VOID
-     * purpose: shows an update pop up (book added, library deleted, etc.) that the user closes with OK
+    /**
+     * shows an update pop up (book added, library deleted, etc.) that the user closes with OK
+     *
+     * @param title the pop up's title
+     * @param message the update the user sees
      */
-
     private void showUpdate(String title, String message) {
         showPopup(message, title, JOptionPane.DEFAULT_OPTION, null, false);
     }
@@ -971,15 +936,15 @@ public class TRAGui {
     // padding for dropdown rows, centredInsets() decides how much goes above and below the text
     private static final javax.swing.border.Border dropdownRowPadding = BorderFactory.createEmptyBorder(2, 4, 2, 4);
 
-    /*
-     * method: centredInsets
-     * parameters: JComponent component, Insets normal
-     * return: Insets
-     * purpose: calibri sits too high on windows and too low on other computers, so this measures
-     *          the letters and moves the padding around until the text is in the middle
-     *          (used by the text boxes and dropdown rows)
+    /**
+     * calibri sits too high on windows and too low on other computers, so this measures the letters
+     * and moves the padding around until the text is in the middle (used by the text boxes and
+     * dropdown rows)
+     *
+     * @param component the text box or dropdown row
+     * @param normal the padding it normally has
+     * @return the padding that puts the text in the middle
      */
-
     static Insets centredInsets(JComponent component, Insets normal) {
         int height = component.getHeight();
         if (height <= 0 || component.getFont() == null) {
@@ -1009,14 +974,13 @@ public class TRAGui {
         return new Insets(bestTop, normal.left, verticalPadding - bestTop, normal.right);
     }
 
-    /*
-     * method: centredFont
-     * parameters: Font font
-     * return: Font
-     * purpose: for text java places by itself (like the pop up titles), moves the font up or down
-     *          so calibri looks centred
+    /**
+     * for text java places by itself (like the pop up titles), moves the font up or down so calibri
+     * looks centred
+     *
+     * @param font the font being moved
+     * @return the moved font
      */
-
     static Font centredFont(Font font) {
         FontMetrics metrics = new JLabel().getFontMetrics(font);
         double capHeight = font.createGlyphVector(metrics.getFontRenderContext(), "H").getVisualBounds().getHeight();
@@ -1038,14 +1002,12 @@ public class TRAGui {
     // space the toolbar is giving the name right now
     private int libraryNameSpace = libraryNameWidth;
 
-    /*
-     * method: setLibraryNameText
-     * parameters: String text
-     * return: VOID
-     * purpose: changes the library name shown in the toolbar, wrapping it to the space it actually
-     *          has so the toolbar doesn't jump to two lines for a second
+    /**
+     * changes the library name shown in the toolbar, wrapping it to the space it actually has so the
+     * toolbar doesn't jump to two lines for a second
+     *
+     * @param text the library name
      */
-
     private void setLibraryNameText(String text) {
         libraryNameText = text;
 
@@ -1057,14 +1019,12 @@ public class TRAGui {
         libraryNameLabel.revalidate();
     }
 
-    /*
-     * method: wrapLibraryName
-     * parameters: int width
-     * return: VOID
-     * purpose: fits the library name into the width, only starting a new line when the next word
-     *          doesn't fit (each word is measured with the real font)
+    /**
+     * fits the library name into the width, only starting a new line when the next word doesn't fit
+     * (each word is measured with the real font)
+     *
+     * @param width how much space the name has
      */
-
     private void wrapLibraryName(int width) {
         if (width == libraryNameWrapWidth) {
 
@@ -1093,24 +1053,21 @@ public class TRAGui {
         libraryNameLabel.setText(wrappedText.toString());
     }
 
-    /*
-     * method: htmlSafe
-     * parameters: String text
-     * return: String
-     * purpose: returns the text with characters like & and < changed so they aren't read as html
+    /**
+     * returns the text with characters like & and < changed so they aren't read as html
+     *
+     * @param text the text being changed
+     * @return the text that is safe to use in html
      */
-
     private static String htmlSafe(String text) {
         return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
     }
 
-    /*
-     * method: libraryIsOpen
-     * parameters: NONE
-     * return: boolean
-     * purpose: returns true if a library is currently open
+    /**
+     * returns true if a library is currently open
+     *
+     * @return true if a library is currently open
      */
-
     private boolean libraryIsOpen() {
         return library.isLibraryOpen();
     }
@@ -1118,26 +1075,24 @@ public class TRAGui {
     // star symbols come from starSymbols() in libraryMenu, "No rating" is shorter so it fits in the table
     private static final libraryMenu starMaker = new libraryMenu();
 
-    /*
-     * method: ratingText
-     * parameters: double bookRating
-     * return: String
-     * purpose: returns the star symbols from starSymbols() in libraryMenu, or "No rating" for 0
-     *          (shorter than the console wording so it fits in the table)
+    /**
+     * returns the star symbols from starSymbols() in libraryMenu, or "No rating" for 0 (shorter than
+     * the console wording so it fits in the table)
+     *
+     * @param bookRating the book rating from 0 to 5
+     * @return the star symbols OR "No rating"
      */
-
     private static String ratingText(double bookRating) {
         return (bookRating == 0.0) ? "No rating" : starMaker.starSymbols(bookRating);
     }
 
-    /*
-     * method: ratingNumber
-     * parameters: String ratingText
-     * return: double
-     * purpose: gets the number back out of the rating text, for example "(4.5 out of 5 stars)" gives 4.5
-     *          and "No rating" gives 0, used for sorting the rating column
+    /**
+     * gets the number back out of the rating text, for example "(4.5 out of 5 stars)" gives 4.5 and
+     * "No rating" gives 0, used for sorting the rating column
+     *
+     * @param ratingText the rating text from the table
+     * @return the rating as a number
      */
-
     private static double ratingNumber(String ratingText) {
         int numberStart = ratingText.indexOf('(');
         int numberEnd = ratingText.indexOf(" out of");
@@ -1147,14 +1102,12 @@ public class TRAGui {
         return Double.parseDouble(ratingText.substring(numberStart + 1, numberEnd));
     }
 
-    /*
-     * method: pickStarFont
-     * parameters: NONE
-     * return: Font
-     * purpose: returns the first installed font that has all three star symbols (★ ⯪ ☆),
-     *          since calibri doesn't have them
+    /**
+     * returns the first installed font that has all three star symbols (★ ⯪ ☆), since calibri doesn't
+     * have them
+     *
+     * @return the font with the star symbols
      */
-
     private static Font pickStarFont() {
         String[] fontChoices = {
                 "Segoe UI Symbol",
@@ -1170,26 +1123,24 @@ public class TRAGui {
         return new Font("Dialog", Font.PLAIN, 14);
     }
 
-    /*
-     * method: cleanInput
-     * parameters: String text
-     * return: String
-     * purpose: trims what the user typed and turns line breaks into spaces so every detail
-     *          shows on one line in the table
+    /**
+     * trims what the user typed and turns line breaks into spaces so every detail shows on one line in
+     * the table
+     *
+     * @param text what the user typed
+     * @return the cleaned up text
      */
-
     private static String cleanInput(String text) {
         return text.replace("\r", " ").replace("\n", " ").trim();
     }
 
-    /*
-     * method: loadPixelImage
-     * parameters: int size
-     * return: ImageIcon
-     * purpose: loads the pixel book image for the window icon and keeps the pixels sharp when
-     *          it's resized, returns NULL if bookImage.png isn't found
+    /**
+     * loads the pixel book image for the window icon and keeps the pixels sharp when it's resized,
+     * returns NULL if bookImage.png isn't found
+     *
+     * @param size how big the image is in pixels
+     * @return the pixel book image OR NULL if bookImage.png isn't found
      */
-
     private ImageIcon loadPixelImage(int size) {
         File imageFile = new File(System.getProperty("user.dir"), "bookImage.png");
         if (!imageFile.exists()) {
@@ -1200,13 +1151,9 @@ public class TRAGui {
         return new ImageIcon(scaledImage);
     }
 
-    /*
-     * method: tableRefresh
-     * parameters: NONE
-     * return: VOID
-     * purpose: fills the table with the books from the open library and updates the book count
+    /**
+     * fills the table with the books from the open library and updates the book count
      */
-
     private void tableRefresh() {
         digitalLibraryModel.setRowCount(0);
         ArrayList<bookDetails> bookShelf = new ArrayList<>();
@@ -1232,14 +1179,10 @@ public class TRAGui {
         updateBookCount();
     }
 
-    /*
-     * method: updateBookCount
-     * parameters: NONE
-     * return: VOID
-     * purpose: shows "1 book" or "5 books" under the table, blank when no library is open
-     *          (but still takes up its space so the table doesn't move)
+    /**
+     * shows "1 book" or "5 books" under the table, blank when no library is open (but still takes up
+     * its space so the table doesn't move)
      */
-
     private void updateBookCount() {
         if (!libraryIsOpen()) {
             bookCountLabel.setText(" ");
@@ -1250,13 +1193,11 @@ public class TRAGui {
     }
 
 
-    /*
-     * class: bookForm
-     * one form for adding AND editing books (instead of a pop up for each detail), used by addBook
-     * and editSelectedBook, the small methods at the bottom (bookTitle, authorFirstName, etc.)
-     * return what the user typed, cleaned up so it can be saved
+    /**
+     * one form for adding AND editing books (instead of a pop up for each detail), used by addBook and
+     * editSelectedBook, the small methods at the bottom (bookTitle, authorFirstName, etc.) return what
+     * the user typed, cleaned up so it can be saved
      */
-
     private class bookForm {
         private final JTextField titleField = new centredTextField(24);
         private final JTextField firstNameField = new centredTextField(24);
@@ -1268,6 +1209,11 @@ public class TRAGui {
         private final JComboBox<Double> ratingBox = new JComboBox<>();
         private final JPanel formPanel = new JPanel(new GridBagLayout());
 
+        /**
+         * builds the form, and if a book is being edited it fills it in with that book's details
+         *
+         * @param existingBook the book being edited OR null when adding a new book
+         */
         bookForm(bookDetails existingBook) {
             summaryArea.setLineWrap(true);
             summaryArea.setWrapStyleWord(true);
@@ -1351,14 +1297,16 @@ public class TRAGui {
             addRow("Book Rating", ratingBox, 7, constraints, 0);
         }
 
-        /*
-         * method: addRow
-         * parameters: String labelText, JComponent field, int row, GridBagConstraints constraints, double rowGrowth
-         * return: VOID
-         * purpose: adds a label and its box to the form, rowGrowth is how much extra height the row
-         *          gets when the window is resized (only the summary box grows taller)
+        /**
+         * adds a label and its box to the form, rowGrowth is how much extra height the row gets when the
+         * window is resized (only the summary box grows taller)
+         *
+         * @param labelText the label next to the box
+         * @param field the box
+         * @param row which row of the form it goes in
+         * @param constraints the layout settings for the form
+         * @param rowGrowth how much extra height the row gets
          */
-
         private void addRow(String labelText, JComponent field, int row, GridBagConstraints constraints, double rowGrowth) {
             constraints.gridx = 0;
             constraints.gridy = row;
@@ -1382,14 +1330,14 @@ public class TRAGui {
             formPanel.add(field, constraints);
         }
 
-        /*
-         * method: showDialog
-         * parameters: String dialogTitle, String saveButtonText
-         * return: boolean
-         * purpose: shows the form and keeps it open (with what was typed) until it's filled in or
-         *          cancelled, returns true if the user saved
+        /**
+         * shows the form and keeps it open (with what was typed) until it's filled in or cancelled,
+         * returns true if the user saved
+         *
+         * @param dialogTitle the form's title, like "Add a Book"
+         * @param saveButtonText the save button's text, like "Add Book"
+         * @return true if the user saved
          */
-
         boolean showDialog(String dialogTitle, String saveButtonText) {
             Object[] dialogButtons = {saveButtonText, "Cancel"};
             while (true) {
@@ -1405,13 +1353,11 @@ public class TRAGui {
             }
         }
 
-        /*
-         * method: findMissingField
-         * parameters: NONE
-         * return: String
-         * purpose: returns the name of the first required field left blank, or null if they're all filled in
+        /**
+         * returns the name of the first required field left blank, or null if they're all filled in
+         *
+         * @return the first blank field's name OR null if they're all filled in
          */
-
         private String findMissingField() {
             if (bookTitle().isBlank()) return "Title";
             if (authorFirstName().isBlank()) return "Author's First Name";
@@ -1439,14 +1385,10 @@ public class TRAGui {
         }
     }
 
-    /*
-     * method: applyDialogTheme
-     * parameters: NONE
-     * return: VOID
-     * purpose: gives every pop up (open library, the book form, confirmations) the app's colours,
-     *          fonts, rounded buttons and pink dropdowns, has to run before any window is made
+    /**
+     * gives every pop up (open library, the book form, confirmations) the app's colours, fonts,
+     * rounded buttons and pink dropdowns, has to run before any window is made
      */
-
     private static void applyDialogTheme() {
 
         // swaps java's blue/grey theme for the pink one (borders, scrollbars, title bars)
@@ -1528,26 +1470,23 @@ public class TRAGui {
     }
 
 
-    /*
-     * class: roundedButtonUI
-     * draws every button in the app (pop ups too) with a rounded background and outline instead
-     * of java's square buttons
+    /**
+     * draws every button in the app (pop ups too) with a rounded background and outline instead of
+     * java's square buttons
      */
-
     public static class roundedButtonUI extends javax.swing.plaf.basic.BasicButtonUI {
         private static final int cornerRadius = 18;
         private static final Color hoverPink = softRowPink;
         private static final Color pressedPink = new Color(245, 170, 200);
         private static final Color disabledPink = new Color(205, 160, 180);
 
-        /*
-         * method: createUI
-         * parameters: JComponent component
-         * return: javax.swing.plaf.ComponentUI
-         * purpose: java calls this to make the look for each button, the small arrow buttons
-         *          (dropdowns, scrollbars) keep their normal style and everything else gets rounded
+        /**
+         * java calls this to make the look for each button, the small arrow buttons (dropdowns,
+         * scrollbars) keep their normal style and everything else gets rounded
+         *
+         * @param component the component java is making the look for
+         * @return the look for the component
          */
-
         public static javax.swing.plaf.ComponentUI createUI(JComponent component) {
 
             // leaves the small arrow buttons (dropdowns, scrollbars) in their normal style
@@ -1558,13 +1497,11 @@ public class TRAGui {
             return new roundedButtonUI();
         }
 
-        /*
-         * method: installDefaults
-         * parameters: AbstractButton button
-         * return: VOID
-         * purpose: makes the button see-through around its rounded corners and turns on the hover colour
+        /**
+         * makes the button see-through around its rounded corners and turns on the hover colour
+         *
+         * @param button the button
          */
-
         @Override
         protected void installDefaults(AbstractButton button) {
             super.installDefaults(button);
@@ -1576,14 +1513,13 @@ public class TRAGui {
             button.setRolloverEnabled(true);
         }
 
-        /*
-         * method: paint
-         * parameters: Graphics g, JComponent component
-         * return: VOID
-         * purpose: draws the rounded background and outline (lighter when hovered, deeper when clicked),
-         *          the ✕ in pop up title bars gets the same hover colours but no rounded box
+        /**
+         * draws the rounded background and outline (lighter when hovered, deeper when clicked), the ✕ in
+         * pop up title bars gets the same hover colours but no rounded box
+         *
+         * @param g used for drawing
+         * @param component the button being drawn
          */
-
         @Override
         public void paint(Graphics g, JComponent component) {
             AbstractButton button = (AbstractButton) component;
@@ -1633,14 +1569,15 @@ public class TRAGui {
             g2.dispose();
         }
 
-        /*
-         * method: paintText
-         * parameters: Graphics g, AbstractButton button, Rectangle textRect, String text
-         * return: VOID
-         * purpose: draws the button text centred by the height of the capital letters (calibri has extra
-         *          space below the letters which pushes text up), plain colour when disabled
+        /**
+         * draws the button text centred by the height of the capital letters (calibri has extra space
+         * below the letters which pushes text up), plain colour when disabled
+         *
+         * @param g used for drawing
+         * @param button the button
+         * @param textRect where the text goes
+         * @param text the button text
          */
-
         @Override
         protected void paintText(Graphics g, AbstractButton button, Rectangle textRect, String text) {
             g.setFont(button.getFont());
@@ -1656,12 +1593,10 @@ public class TRAGui {
     }
 
 
-    /*
-     * class: pinkTheme
-     * replaces the blues and greys java uses for borders, scrollbars, outlines and pop up title
-     * bars with the app's pinks, each method just returns which pink to use for that part
+    /**
+     * replaces the blues and greys java uses for borders, scrollbars, outlines and pop up title bars
+     * with the app's pinks, each method just returns which pink to use for that part
      */
-
     public static class pinkTheme extends javax.swing.plaf.metal.DefaultMetalTheme {
         private static final javax.swing.plaf.ColorUIResource darkPink = new javax.swing.plaf.ColorUIResource(berryPink);
         private static final javax.swing.plaf.ColorUIResource midPink = new javax.swing.plaf.ColorUIResource(gridPink);
@@ -1707,21 +1642,22 @@ public class TRAGui {
     }
 
 
-    /*
-     * class: centredTextField
+    /**
      * text box that keeps calibri centred on any computer (see centredInsets)
      */
-
     public static class centredTextField extends JTextField {
+        /**
+         * makes a text box that keeps calibri centred
+         *
+         * @param columns how many characters wide the box is
+         */
         public centredTextField(int columns) { super(columns); }
 
-        /*
-         * method: getInsets
-         * parameters: NONE
-         * return: Insets
-         * purpose: returns the padding split so the text sits in the middle (see centredInsets)
+        /**
+         * returns the padding split so the text sits in the middle (see centredInsets)
+         *
+         * @return the padding that puts the text in the middle
          */
-
         @Override
         public Insets getInsets() {
             return centredInsets(this, super.getInsets());
@@ -1729,21 +1665,20 @@ public class TRAGui {
     }
 
 
-    /*
-     * class: closeIcon
+    /**
      * the ✕ in pop up title bars: a bold berry pink cross that's easy to see
      */
-
     public static class closeIcon implements Icon {
         private static final int iconSize = 16;
 
-        /*
-         * method: paintIcon
-         * parameters: Component component, Graphics g, int x, int y
-         * return: VOID
-         * purpose: draws the ✕ and the little square outline around it
+        /**
+         * draws the ✕ and the little square outline around it
+         *
+         * @param component what the icon is drawn on
+         * @param g used for drawing
+         * @param x where the icon starts from the left
+         * @param y where the icon starts from the top
          */
-
         @Override
         public void paintIcon(Component component, Graphics g, int x, int y) {
             Graphics2D g2 = (Graphics2D) g.create();
@@ -1766,30 +1701,23 @@ public class TRAGui {
     }
 
 
-    /*
-     * class: pinkComboBoxUI
+    /**
      * pink dropdowns: pink arrow button, berry outline and centred text
      */
-
     public static class pinkComboBoxUI extends javax.swing.plaf.basic.BasicComboBoxUI {
-        /*
-         * method: createUI
-         * parameters: JComponent component
-         * return: javax.swing.plaf.ComponentUI
-         * purpose: java calls this to make the look for each dropdown
+        /**
+         * java calls this to make the look for each dropdown
+         *
+         * @param component the component java is making the look for
+         * @return the look for the component
          */
-
         public static javax.swing.plaf.ComponentUI createUI(JComponent component) {
             return new pinkComboBoxUI();
         }
 
-        /*
-         * method: installDefaults
-         * parameters: NONE
-         * return: VOID
-         * purpose: gives the dropdown a berry outline and lets the arrow button be its own (wider) size
+        /**
+         * gives the dropdown a berry outline and lets the arrow button be its own (wider) size
          */
-
         @Override
         protected void installDefaults() {
             super.installDefaults();
@@ -1799,14 +1727,12 @@ public class TRAGui {
             comboBox.setBorder(BorderFactory.createLineBorder(berryPink, 2));
         }
 
-        /*
-         * method: createRenderer
-         * parameters: NONE
-         * return: ListCellRenderer<Object>
-         * purpose: each row of the list that opens (like your libraries in open library) and the closed
-         *          box get centred so the text sits in the middle of the row
+        /**
+         * each row of the list that opens (like your libraries in open library) and the closed box get
+         * centred so the text sits in the middle of the row
+         *
+         * @return the centred rows
          */
-
         @Override
         protected ListCellRenderer<Object> createRenderer() {
             return new javax.swing.plaf.basic.BasicComboBoxRenderer.UIResource() {
@@ -1834,13 +1760,11 @@ public class TRAGui {
             };
         }
 
-        /*
-         * method: createEditor
-         * parameters: NONE
-         * return: ComboBoxEditor
-         * purpose: the box you type into (open library) is centred like the other text boxes
+        /**
+         * the box you type into (open library) is centred like the other text boxes
+         *
+         * @return the centred box you type into
          */
-
         @Override
         protected ComboBoxEditor createEditor() {
             return new javax.swing.plaf.basic.BasicComboBoxEditor.UIResource() {
@@ -1855,13 +1779,11 @@ public class TRAGui {
             };
         }
 
-        /*
-         * method: createArrowButton
-         * parameters: NONE
-         * return: JButton
-         * purpose: makes the pink arrow button (the default one is only 16px wide, this one is bigger)
+        /**
+         * makes the pink arrow button (the default one is only 16px wide, this one is bigger)
+         *
+         * @return the pink arrow button
          */
-
         @Override
         protected JButton createArrowButton() {
 
@@ -1881,13 +1803,11 @@ public class TRAGui {
         }
     }
 
-    /*
-     * method: main
-     * parameters: String[] args
-     * return: VOID
-     * purpose: starts the GUI version of The Reader's Archive
+    /**
+     * starts the GUI version of The Reader's Archive
+     *
+     * @param args not used
      */
-
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
 
@@ -1899,4 +1819,4 @@ public class TRAGui {
             SwingUtilities.invokeLater(gui::connectToDatabase);
         });
     }
-}
+}

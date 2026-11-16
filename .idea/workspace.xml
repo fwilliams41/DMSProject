@@ -6,9 +6,18 @@
     </artifacts-to-build>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8da5f261-ec21-4036-b5d8-0d3e33bc6071" name="Changes" comment="file clean up">
+    <list default="true" id="8da5f261-ec21-4036-b5d8-0d3e33bc6071" name="Changes" comment="fixed sorting by table">
+      <change beforePath="$PROJECT_DIR$/.idea/.name" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.name" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/artifacts/phase2DMSProject_jar.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/artifacts/phase2DMSProject_jar.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/TRAGui.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/TRAGui.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bookDetails.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bookDetails.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/digitalLibrary.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/digitalLibrary.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/digitalLibraryTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/digitalLibraryTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/flair.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/flair.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/libraryDatabase.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/libraryDatabase.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/libraryMenu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/libraryMenu.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/libraryMenuTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/libraryMenuTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -63,6 +72,7 @@
     &quot;Application.libraryMenu.executor&quot;: &quot;Run&quot;,
     &quot;Application.libraryMenuTest.executor&quot;: &quot;Run&quot;,
     &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
+    &quot;JAR Application.phase4DMSProject.jar.executor&quot;: &quot;Run&quot;,
     &quot;JUnit.digitalLibraryTest.executor&quot;: &quot;Run&quot;,
     &quot;JUnit.digitalLibraryTest.testObjectsCanBeAdded_Positive.executor&quot;: &quot;Run&quot;,
     &quot;JUnit.libraryMenuTest.executor&quot;: &quot;Run&quot;,
@@ -85,7 +95,7 @@
     &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
     &quot;onboarding.tips.debug.path&quot;: &quot;C:/Users/franc_gryb/Downloads/school/software development/readers archive/phase1/src/Main.java&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Libraries&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Artifacts&quot;,
     &quot;project.structure.proportion&quot;: &quot;0.18912798&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
     &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
@@ -103,7 +113,7 @@
       <recent name="" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="JAR Application.phase4DMSProject.jar">
     <configuration name="digitalLibraryTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="phase2DMSProject" />
       <option name="PACKAGE_NAME" value="" />
@@ -132,8 +142,13 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="phase4DMSProject.jar" type="JarApplication" temporary="true">
+      <option name="JAR_PATH" value="$PROJECT_DIR$/phase4DMSProject.jar" />
+      <method v="2" />
+    </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JAR Application.phase4DMSProject.jar" />
         <item itemvalue="JUnit.digitalLibraryTest" />
         <item itemvalue="JUnit.digitalLibraryTest.testObjectsCanBeAdded_Positive" />
         <item itemvalue="JUnit.libraryMenuTest" />
@@ -164,7 +179,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="phase 4 of DMS project - gui and database implementation!" />
     <MESSAGE value="file clean up" />
-    <option name="LAST_COMMIT_MESSAGE" value="file clean up" />
+    <MESSAGE value="fixed sorting by table" />
+    <option name="LAST_COMMIT_MESSAGE" value="fixed sorting by table" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

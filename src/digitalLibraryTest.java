@@ -2,6 +2,12 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * unit tests for digitalLibrary: opening a file, adding books, removing books and updating book
+ * details (positive and negative)
+ *
+ * @author Francine Williams
+ */
 class digitalLibraryTest {
 
     private digitalLibrary library;
@@ -90,4 +96,4 @@ class digitalLibraryTest {
         bookDetails nonExistentBook = library.getBookByID(88888);
         assertNull(nonExistentBook);
     }
-}
+}

@@ -5,8 +5,25 @@ import java.nio.file.Paths;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
+/**
+ * the console (menu) version of The Reader's Archive.
+ * the user picks options from the main menu to create or load a digital library, add, update and
+ * remove books, view the library, sort it by author's last name, and delete it. options [2]-[7]
+ * only work after a library is loaded or created with option [1]. libraries are saved as .txt
+ * files using digitalLibrary and flair adds the colours
+ *
+ * CEN 3024 - Software Development 1
+ * November 16, 2026
+ *
+ * @author Francine Williams
+ */
 public class libraryMenu {
 
+    /**
+     * displays the main menu options [1]-[8]
+     *
+     * @return a message that the menu was displayed
+     */
     public String displayMenu() {
         System.out.println("//".repeat(17));
         System.out.println(flair.BOLD_PINK + "Welcome to The Reader's Archive!" + flair.RESET);
@@ -22,6 +39,12 @@ public class libraryMenu {
         return (flair.BOLD_PINK + "The Reader's Archive Menu has been displayed!" + flair.RESET);
     }
 
+    /**
+     * starts the console version and keeps showing the main menu until the user picks [8] to exit,
+     * invalid input is caught and the user is asked again
+     *
+     * @param args not used
+     */
     public static void main(String[] args) {
         libraryMenu menu = new libraryMenu();
         // links to digitalLibrary class to view the digital library
@@ -603,7 +626,14 @@ public class libraryMenu {
         userInput.close();
     }
 // ------------------------------------------------------------------------------------------ //
-    // // converting book rating string to star symbols // //
+    /**
+     * converting book rating string to star symbols, ★ for a full star, ⯪ for half a star and ☆
+     * for empty stars, like 4.5 gives ★★★★⯪(4.5 out of 5 stars), the GUI uses this for the rating
+     * column too
+     *
+     * @param bookRating the book rating from 0 to 5
+     * @return the star symbols OR "There was no book rating provided." if the rating is 0
+     */
     public String starSymbols(double bookRating) {
         if (bookRating == 0.0) {
             return "There was no book rating provided.";
@@ -636,4 +666,4 @@ public class libraryMenu {
         }
         return starSymbol + "(" + bookRating + " out of 5 stars)";
     }
-}
+}

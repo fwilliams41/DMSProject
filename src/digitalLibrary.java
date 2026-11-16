@@ -7,18 +7,44 @@ import java.util.ArrayList;
 import java.util.concurrent.ThreadLocalRandom;
 
 
+/**
+ * keeps the books for the console version (libraryMenu), each digital library is saved as a .txt
+ * file in the user's directory.
+ * each line in the text file holds one book, with the book details split up by |, and every change
+ * is saved to the file right away. the GUI uses libraryDatabase instead
+ *
+ * CEN 3024 - Software Development 1
+ * November 16, 2026
+ *
+ * @author Francine Williams
+ */
 public class digitalLibrary {
     private String activeLibraryFile = "";
     private ArrayList<bookDetails> bookShelf;
+
+    /**
+     * returns a copy of the book shelf so the books can't be changed from outside this class
+     *
+     * @return a copy of the book shelf
+     */
     public ArrayList<bookDetails> getBookShelf() {
         return new ArrayList<>(bookShelf);
     }
+
+    /**
+     * starts with an empty book shelf
+     */
     public digitalLibrary() {
         bookShelf = new ArrayList<bookDetails>();
     }
 
+    /**
+     * finding and listing digital library files using universal user.dir and searching user's
+     * directory, used by main menu option 1 when loading or creating a new digital library
+     *
+     * @return how many libraries were found, 0 if there are none
+     */
     public int displayLibraries() {
-        // finding and listing digital library files using universal user.dir and searching user's directory
         java.io.File dir = new java.io.File(System.getProperty("user.dir"));
         java.io.File[] existingFiles = dir.listFiles((d, name) -> name.endsWith(".txt"));
 
@@ -42,7 +68,13 @@ public class digitalLibrary {
             return existingFiles.length;
         }
 
-    // 5 digit int bookID, with a random number instead of leading with 10000
+    /**
+     * 5 digit int bookID, with a random number instead of leading with 10000, then the book is
+     * added to the book shelf and saved to the file
+     *
+     * @param book the book being added
+     * @return the book with its new ID
+     */
     public bookDetails addNewBook(bookDetails book) {
         int uniqueID = 0;
         boolean isDuplicateID;
@@ -63,7 +95,12 @@ public class digitalLibrary {
         return book;
     }
 
-    // if book exists using bookId
+    /**
+     * if book exists using bookId
+     *
+     * @param bookID the 5-digit book ID
+     * @return the book if it exists OR null if it does NOT exist
+     */
     public bookDetails getBookByID(int bookID) {
         for (bookDetails book : bookShelf) {
             if (book.getBookID() == bookID)
@@ -74,7 +111,12 @@ public class digitalLibrary {
         return null;
     }
 
-    // removing books
+    /**
+     * removing books, the file is updated when a book is removed
+     *
+     * @param bookID the 5-digit book ID of the book being removed
+     * @return true if the book was removed
+     */
     public boolean removeBookByID(int bookID) {
         bookDetails removeBook = getBookByID(bookID);
         if (removeBook != null) {
@@ -86,7 +128,13 @@ public class digitalLibrary {
         return false;
     }
 
-    // each line in text file holds the book details information
+    /**
+     * saves the book shelf to the active library file, each line in text file holds the book
+     * details information
+     *
+     * @return true if it was saved, false if there is no active library or there was an error
+     *         writing to file
+     */
     public boolean saveBookShelfToFile() {
 
         if (activeLibraryFile == null || activeLibraryFile.isEmpty()) {
@@ -115,7 +163,13 @@ public class digitalLibrary {
         }
     }
 
-    // adding a new book to the bookShelf
+    /**
+     * loads the books from a library file onto the bookShelf, if the file doesn't exist yet the
+     * shelf stays empty for the new library
+     *
+     * @param fileName the library file name, like Cozy Reads.txt
+     * @return true if the library was loaded OR is new, false if there was an error reading file
+     */
     public boolean loadBookShelfFromFile(String fileName) {
         this.bookShelf.clear();
         this.activeLibraryFile = fileName;
@@ -155,12 +209,20 @@ public class digitalLibrary {
         }
     }
 
-    // if shelf is empty
+    /**
+     * if shelf is empty
+     *
+     * @return true if there are no books
+     */
     public boolean ifShelfIsEmpty() {
         return bookShelf.isEmpty();
     }
 
-    // viewing full library
+    /**
+     * viewing full library, prints out the book details like the title and author's name
+     *
+     * @return how many books were printed
+     */
     public int viewDigitalLibrary() {
         if (bookShelf.isEmpty()) {
             System.out.println("There are no books currently in the library.");
@@ -181,7 +243,12 @@ public class digitalLibrary {
         return count;
     }
 
-    // sorting by author's last name
+    /**
+     * sorting by author's last name, if the last names are the same it sorts by first name, then
+     * saves the sort order to the file
+     *
+     * @return how many books are in the library
+     */
     public int sortLibraryByAuthorLastName() {
         if (bookShelf.size() > 1) {
             bookShelf.sort((book1, book2) -> {
@@ -199,15 +266,25 @@ public class digitalLibrary {
         return bookShelf.size();
     }
 
-    // deleting digital library
+    /**
+     * deleting digital library by clearing the book shelf (libraryMenu deletes the file)
+     */
     public void deleteDigitalLibrary() {
         this.bookShelf.clear();
     }
-    // which library is active
+
+    /**
+     * which library is active
+     *
+     * @return the active library file name, empty if there isn't one
+     */
     public String getActiveLibraryFile() {
         return this.activeLibraryFile;
     }
-    // reset active library
+
+    /**
+     * reset active library
+     */
     public void resetActiveLibrary() {
         this.activeLibraryFile = "";
     }

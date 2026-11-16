@@ -7,16 +7,17 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.concurrent.ThreadLocalRandom;
 
-/*
- * Francine Williams
+/**
+ * Phase 4 of the DMS project.
+ * Instead of reading and writing .txt files, the libraries and books are kept in the
+ * theReadersArchive MySQL database built with DataGrip.
+ * Every change to the book or library is saved to the database.
+ *
  * CEN 3024 - Software Development 1
  * November 9, 2026
- * libraryDatabase.java
- * Phase 4 of the DMS project.
- * Instead of reading and writing .txt files, the libraries and books are kept in the theReadersArchive MySQL database built with DataGrip.
- * Every change to the book or library is saved to the database.
+ *
+ * @author Francine Williams
  */
-
 public class libraryDatabase {
     private static final String databaseName = "theReadersArchive";
     private static final String bookColumns = "bookID, bookTitle, authorFirstName, authorLastName, bookGenre, bookSubGenre, " +
@@ -27,13 +28,14 @@ public class libraryDatabase {
     private String activeLibraryName = "";
     private boolean sortedByAuthor = false;
 
-    /*
-     * method: connect
-     * parameters: String serverAddress, String username, String password
-     * return: VOID
-     * purpose: connects to theReadersArchive database on the server the user entered
+    /**
+     * connects to theReadersArchive database on the server the user entered
+     *
+     * @param serverAddress the server address the user typed in, like localhost:3306
+     * @param username the MySQL username the user typed in
+     * @param password the MySQL password the user typed in
+     * @throws SQLException if it can't connect to the server OR the username or password is wrong
      */
-
     public void connect(String serverAddress, String username, String password) throws SQLException {
         String databaseURL = "jdbc:mysql://" + serverAddress + "/" + databaseName;
         Connection newConnection = DriverManager.getConnection(databaseURL, username, password);
@@ -42,13 +44,9 @@ public class libraryDatabase {
         closeLibrary();
     }
 
-    /*
-     * method: disconnect
-     * parameters: NONE
-     * return: VOID
-     * purpose: closes connection to database when program closes
+    /**
+     * closes connection to database when program closes
      */
-
     public void disconnect() {
         if (connection != null) {
             try {
@@ -60,13 +58,11 @@ public class libraryDatabase {
         }
     }
 
-    /*
-     * method: isDatabaseConnected
-     * parameters: NONE
-     * return: boolean
-     * purpose: return true if there is a connection to the database
+    /**
+     * return true if there is a connection to the database
+     *
+     * @return TRUE if there is a connection to the database
      */
-
     public boolean isDatabaseConnected() {
         try  {
             return connection != null && !connection.isClosed();
@@ -75,13 +71,12 @@ public class libraryDatabase {
         }
     }
 
-    /*
-     * method: getLibraryNames
-     * parameters: NONE
-     * return: ArrayList<String>
-     * purpose: returns the name of EVERY library in the database
+    /**
+     * returns the name of EVERY library in the database
+     *
+     * @return the names of EVERY library in the database
+     * @throws SQLException if the database can't be read
      */
-
     public ArrayList<String> getLibraryNames() throws SQLException {
         ArrayList<String> libraryNames = new ArrayList<>();
 
@@ -94,14 +89,14 @@ public class libraryDatabase {
         return libraryNames;
     }
 
-    /*
-     * method: openLibrary
-     * parameters: String libraryName
-     * return: boolean
-     * purpose: opens the library with this name OR creates a new one if it does not exist
-     *          returns TRUE if a new library was created
+    /**
+     * opens the library with this name OR creates a new one if it does not exist returns TRUE if a new
+     * library was created
+     *
+     * @param libraryName the name of the library being opened or created
+     * @return TRUE if a new library was created
+     * @throws SQLException if the library can't be opened or created
      */
-
     public boolean openLibrary(String libraryName) throws SQLException {
         try (PreparedStatement query = connection.prepareStatement("SELECT * FROM digitalLibraries WHERE libraryName = ?")) {
             query.setString(1, libraryName);
@@ -122,13 +117,11 @@ public class libraryDatabase {
         }
     }
 
-    /*
-     * method: deleteActiveLibrary
-     * parameters: NONE
-     * return: VOID
-     * purpose: deletes the active library and its books
+    /**
+     * deletes the active library and its books
+     *
+     * @throws SQLException if the library can't be deleted
      */
-
     public void deleteActiveLibrary() throws SQLException {
         try (PreparedStatement delete = connection.prepareStatement("DELETE FROM digitalLibraries WHERE libraryID = ?")) {
             delete.setInt(1, activeLibraryID);
@@ -137,14 +130,13 @@ public class libraryDatabase {
         closeLibrary();
     }
 
-    /*
-     * method: getBookShelf
-     * parameters: NONE
-     * return: ArrayList<bookDetails>
-     * purpose: returns every single book in the opened library in the order they were added
-     *          OR by the author's last name AFTER the library has been sorted
+    /**
+     * returns every single book in the opened library in the order they were added OR by the author's
+     * last name AFTER the library has been sorted
+     *
+     * @return every book in the opened library
+     * @throws SQLException if the books can't be read
      */
-
     public ArrayList<bookDetails> getBookShelf() throws SQLException {
         ArrayList<bookDetails> bookShelf = new ArrayList<>();
         String bookOrder = sortedByAuthor ? "authorLastName, authorFirstName" : "orderAsAdded";
@@ -159,14 +151,13 @@ public class libraryDatabase {
         return bookShelf;
     }
 
-    /*
-     * method: getBookByID
-     * parameters: int bookID
-     * return: bookDetails
-     * purpose: returns the book with its ID from the opened library
-     *          OR NULL if there is not an ID
+    /**
+     * returns the book with its ID from the opened library OR NULL if there is not an ID
+     *
+     * @param bookID the 5-digit book ID
+     * @return the book with this ID OR NULL if there is not one
+     * @throws SQLException if the book can't be read
      */
-
     public bookDetails getBookByID(int bookID) throws SQLException {
         try (PreparedStatement query = connection.prepareStatement("SELECT " + bookColumns + " FROM books WHERE bookID = ? AND libraryID = ?")) {
             query.setInt(1, bookID);
@@ -176,14 +167,14 @@ public class libraryDatabase {
         }
     }
 
-    /*
-     * method: addNewBook
-     * parameters: bookDetails book
-     * return: bookDetails
-     * purpose: the book is given a random 5-digit ID and saves it to the opened library
-     *          returns the book with its NEW ID
+    /**
+     * the book is given a random 5-digit ID and saves it to the opened library, returns the book with
+     * its NEW ID
+     *
+     * @param book the book being added, it gets a new random ID
+     * @return the book with its NEW ID
+     * @throws SQLException if the book can't be saved
      */
-
     public bookDetails addNewBook(bookDetails book) throws SQLException {
         int uniqueID;
         do {
@@ -208,13 +199,12 @@ public class libraryDatabase {
         return book;
     }
 
-    /*
-     * method: updateBook
-     * parameters: bookDetails book
-     * return: VOID
-     * purpose: saves the edited book details that is already in the database
+    /**
+     * saves the edited book details that is already in the database
+     *
+     * @param book the book with its edited details
+     * @throws SQLException if the changes can't be saved
      */
-
     public void updateBook(bookDetails book) throws SQLException {
         try (PreparedStatement update = connection.prepareStatement(
                 "UPDATE books SET bookTitle = ?, authorFirstName = ?, authorLastName = ?, bookGenre = ?, "
@@ -235,14 +225,13 @@ public class libraryDatabase {
         }
     }
 
-    /*
-     * method: removeBookByID
-     * parameters: int bookID
-     * return: boolean
-     * purpose: deletes the book with this book ID from the opened library,
-     *          returns TRUE if it was removed
+    /**
+     * deletes the book with this book ID from the opened library, returns TRUE if it was removed
+     *
+     * @param bookID the 5-digit book ID of the book being removed
+     * @return TRUE if it was removed
+     * @throws SQLException if the book can't be deleted
      */
-
     public boolean removeBookByID(int bookID) throws SQLException {
         try (PreparedStatement delete = connection.prepareStatement("DELETE FROM books WHERE bookID = ? AND libraryID = ?")) {
             delete.setInt(1, bookID);
@@ -251,71 +240,58 @@ public class libraryDatabase {
         }
     }
 
-    /*
-     * method: sortLibraryByAuthorLastName
-     * parameters: NONE
-     * return: VOID
-     * purpose: sorting custom feature, sorts the table by author's last name A-Z
+    /**
+     * sorting custom feature, sorts the table by author's last name A-Z
      */
-
     public void sortLibraryByAuthorLastName() {
         sortedByAuthor = true;
     }
 
-    /*
-     * method: isLibraryOpen
-     * parameters: NONE
-     * return: boolean
-     * purpose: returns TRUE if a library is currently opened
+    /**
+     * returns TRUE if a library is currently opened
+     *
+     * @return TRUE if a library is currently opened
      */
-
     public boolean isLibraryOpen() {
         return activeLibraryID != -1;
     }
 
-    /*
-     * method: getActiveLibraryName
-     * parameters: NONE
-     * return: String
-     * purpose: returns the opened library's name the way it was first created
-     *          example: My Cozy Library was created first, typed my cozy library returns My Cozy Library to Current Library text
+    /**
+     * returns the opened library's name the way it was first created example: My Cozy Library was
+     * created first, typed my cozy library returns My Cozy Library to Current Library text
+     *
+     * @return the opened library's name
      */
-
     public String getActiveLibraryName() {
         return activeLibraryName;
     }
 
-    /*
-     * method: setActiveLibrary
-     * parameters: int libraryID, String libraryName
-     * return: VOID
-     * purpose: remembers which library is opened and its books are sorted in the order they were added
+    /**
+     * remembers which library is opened and its books are sorted in the order they were added
+     *
+     * @param libraryID the library's ID in the database, -1 means no library is opened
+     * @param libraryName the library's name
      */
-
     private void setActiveLibrary(int libraryID, String libraryName) {
         activeLibraryID = libraryID;
         activeLibraryName = libraryName;
         sortedByAuthor = false;
     }
 
-    /*
-     * method: closeLibrary
-     * parameters: NONE
-     * return: VOID
-     * purpose: "forgets" the opened library after it is deleted OR when connecting to a database
+    /**
+     * "forgets" the opened library after it is deleted OR when connecting to a database
      */
-
     private void closeLibrary() {
         setActiveLibrary(-1, "");
     }
 
-    /*
-     * method: bookIDExists
-     * parameters: int bookID
-     * return: boolean
-     * purpose: returns TRUE IF any book in the database already used this ID
+    /**
+     * returns TRUE IF any book in the database already used this ID
+     *
+     * @param bookID the 5-digit book ID being checked
+     * @return TRUE if any book already used this ID
+     * @throws SQLException if the database can't be read
      */
-
     private boolean bookIDExists(int bookID) throws SQLException {
         try (PreparedStatement query = connection.prepareStatement("SELECT 1 FROM books WHERE bookID = ?")) {
             query.setInt(1, bookID);
@@ -323,13 +299,13 @@ public class libraryDatabase {
         }
     }
 
-    /*
-     * method: readBook
-     * parameters: ResultSet resultSet
-     * return: bookDetails
-     * purpose: changes current row of a query into a bookDetails object
+    /**
+     * changes current row of a query into a bookDetails object
+     *
+     * @param resultSet the current row of the query
+     * @return the book from that row
+     * @throws SQLException if the row can't be read
      */
-
     private bookDetails readBook(ResultSet resultSet) throws SQLException {
         return new bookDetails(
                 resultSet.getString("bookTitle"),
