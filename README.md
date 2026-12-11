@@ -4,8 +4,6 @@ Francine Williams
 
 CEN 3024 - Software Development 1
 
-Phase 4
-
 The Reader's Archive is your very own digital library! You can create OR open a library, add, edit and remove books, sort your library by the author's last name, and delete a library.
 For Phase 4 of the DMS project, the GUI version (TRAGui) keeps EVERY library and book in a MySQL database instead of .txt files.
 

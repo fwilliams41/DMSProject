@@ -6,6 +6,9 @@ import static org.junit.jupiter.api.Assertions.*;
  * unit tests for digitalLibrary: opening a file, adding books, removing books and updating book
  * details (positive and negative)
  *
+ * CEN 3024 - Software Development 1
+ * December 10, 2026
+ *
  * @author Francine Williams
  */
 class digitalLibraryTest {
@@ -96,4 +99,4 @@ class digitalLibraryTest {
         bookDetails nonExistentBook = library.getBookByID(88888);
         assertNull(nonExistentBook);
     }
-}
+}

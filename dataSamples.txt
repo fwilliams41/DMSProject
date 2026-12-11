@@ -1,15 +1,20 @@
-56193|Little Women|Louisa May|Alcott|Fiction|Classic Drama|Finished Reading|There was no book summary provided.|5.0
+10021|The Turnglass|Gareth|Rubin|Fiction|Mystery|Currently Reading|A dual-narrative mystery thriller told in two halves, read by flipping the book over.|0.0
+10022|Dune|Frank|Herbert|Sci-Fi|Epic Fantasy|Currently Reading|A desert planet's political struggles over the most valuable resource in the universe.|0.0
 92481|Pride and Prejudice|Jane|Austen|Romance|Classic Romance|Finished Reading|There was no book summary provided.|5.0
+15842|Emily Wilde's Encyclopaedia of Faeries|Heather|Fawcett|Fantasy|Cozy Fantasy|To Be Read|A grumpy professor travels to a remote village to study its hidden faeries for her encyclopaedia.|0.0
+56193|Little Women|Louisa May|Alcott|Fiction|Classic Drama|Finished Reading|There was no book summary provided.|4.5
+63104|The Poppy War|R.F.|Kuang|Fantasy|Historical Fantasy|Finished Reading|A dark military fantasy inspired by 20th-century Chinese history.|4.5
 45912|Emma|Jane|Austen|Romance|Classic Satire|To Be Read|There was no book summary provided.|0.0
+28415|Dune Messiah|Frank|Herbert|Sci-Fi|Epic Fantasy|Finished Reading|The sequel following Paul Atreides as emperor, facing the cost of his own power.|4.5
+91043|The Dragon Republic|R.F.|Kuang|Fantasy|Historical Fantasy|Currently Reading|A war orphan navigates political betrayal and civil war in the second Poppy War book.|0.0
+38529|Emily Wilde's Map of the Otherlands|Heather|Fawcett|Fantasy|Cozy Fantasy|Finished Reading|Emily sets off on another scholarly adventure to find a door into the faerie realm.|4.5
 11742|The Cruel Prince|Holly|Black|Fantasy|Enemies to Lovers YA|Currently Reading|There was no book summary provided.|0.0
-15842|Emily Wilde's Encyclopaedia of Faeries|Heather|Fawcett|Fantasy|Cozy Fantasy|To Be Read|A curmudgeonly professor travels to a remote Nordic village to study faerie lore.|0.0
-38529|Emily Wilde's Map of the Otherlands|Heather|Fawcett|Fantasy|Cozy Fantasy|Finished Reading|Emily sets off on another scholarly adventure across magical realms to find a door.|4.5
-79145|Emily Wilde's Compendium of Lost Tales|Heather|Fawcett|Fantasy|Cozy Fantasy|Finished Reading|The final whimsical installment of the brilliant professor's magical diaries.|4.5
-30419|Icebreaker|Hannah|Grace|Romance|Sports Romance|Currently Reading|An ice skater and a hockey captain collide when their rinks get shared.|0.0
-14382|The Summer I Turned Pretty|Jenny|Han|Romance|Coming of Age YA|To Be Read|A magical summer where life changes completely for a girl and two brothers.|0.0
-63104|The Poppy War|R.F.|Kuang|Fantasy|Historical Fantasy|Finished Reading|A dark military fantasy inspired by 20th-century history and shamanism.|4.5
-91043|The Dragon Republic|R.F.|Kuang|Fantasy|Historical Fantasy|Currently Reading|A war orphan navigates political betrayal and explosive magical conflicts.|0.0
-88321|The Burning God|R.F.|Kuang|Fantasy|Historical Fantasy|To Be Read|The explosive final conclusion to a legendary dark fantasy trilogy.|0.0
-67412|A Game of Thrones|George R.R.|Martin|Fiction|Epic Fantasy|To Be Read|The epic and unfinished battle for the iron throne.|0.0
-74918|Wings of Starlight|Flame|O'Reilly|Fantasy|Romantasy|To Be Read|An ethereal celestial fantasy filled with hidden star courts and magic.|0.0
-10021|The Turnglass|Gareth|Rubin|Fiction|Mystery|Currently Reading|A fascinating dual-narrative mystery thriller told in two parts.|0.0
+74918|Wings of Starlight|Flame|O'Reilly|Fantasy|Romantasy|To Be Read|An ethereal celestial fantasy filled with hidden courts and starlit magic.|0.0
+88321|The Burning God|R.F.|Kuang|Fantasy|Historical Fantasy|To Be Read|The explosive final book of the Poppy War trilogy.|0.0
+23659|A Court of Thorns and Roses|Sarah J.|Maas|Fantasy|Romantic Fantasy|Currently Reading|A human huntress is dragged into a magical faerie land after killing a wolf.|0.0
+67412|A Game of Thrones|George R.R.|Martin|Fiction|Epic Fantasy|To Be Read|Noble families of Westeros fight for control of the Iron Throne.|0.0
+52184|Happy Place|Emily|Henry|Romance|Contemporary Romance|Finished Reading|A broken-up couple pretend to still be together during their friends' yearly holiday.|4.5
+41038|The Martian|Andy|Weir|Sci-Fi|Hard Science Fiction|Finished Reading|An astronaut stranded on Mars must use science to survive until he can be rescued.|4.5
+30419|Icebreaker|Hannah|Grace|Romance|Sports Romance|Currently Reading|A figure skater and a hockey captain collide when they are forced to share the ice.|0.0
+79145|Emily Wilde's Compendium of Lost Tales|Heather|Fawcett|Fantasy|Cozy Fantasy|Finished Reading|The final whimsical book in the Emily Wilde trilogy.|4.5
+14382|The Summer I Turned Pretty|Jenny|Han|Romance|Coming of Age YA|To Be Read|A coming-of-age summer at the beach house where everything changes.|0.0

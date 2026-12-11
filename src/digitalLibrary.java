@@ -5,8 +5,6 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.concurrent.ThreadLocalRandom;
-
-
 /**
  * keeps the books for the console version (libraryMenu), each digital library is saved as a .txt
  * file in the user's directory.
@@ -14,7 +12,7 @@ import java.util.concurrent.ThreadLocalRandom;
  * is saved to the file right away. the GUI uses libraryDatabase instead
  *
  * CEN 3024 - Software Development 1
- * November 16, 2026
+ * December 10, 2026
  *
  * @author Francine Williams
  */

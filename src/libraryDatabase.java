@@ -6,7 +6,6 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.concurrent.ThreadLocalRandom;
-
 /**
  * Phase 4 of the DMS project.
  * Instead of reading and writing .txt files, the libraries and books are kept in the
@@ -14,7 +13,7 @@ import java.util.concurrent.ThreadLocalRandom;
  * Every change to the book or library is saved to the database.
  *
  * CEN 3024 - Software Development 1
- * November 9, 2026
+ * December 10, 2026
  *
  * @author Francine Williams
  */
@@ -141,7 +140,7 @@ public class libraryDatabase {
         ArrayList<bookDetails> bookShelf = new ArrayList<>();
         String bookOrder = sortedByAuthor ? "authorLastName, authorFirstName" : "orderAsAdded";
 
-        try (PreparedStatement query = connection.prepareStatement("SELECT "+ bookColumns + " FROM books WHERE libraryID = ? ORDER BY " + bookOrder)) {
+        try (PreparedStatement query = connection.prepareStatement("SELECT " + bookColumns + " FROM books JOIN authors ON books.authorID = authors.authorID WHERE libraryID = ? ORDER BY " + bookOrder)) {
             query.setInt(1, activeLibraryID);
             ResultSet resultSet = query.executeQuery();
             while (resultSet.next()) {
@@ -159,7 +158,7 @@ public class libraryDatabase {
      * @throws SQLException if the book can't be read
      */
     public bookDetails getBookByID(int bookID) throws SQLException {
-        try (PreparedStatement query = connection.prepareStatement("SELECT " + bookColumns + " FROM books WHERE bookID = ? AND libraryID = ?")) {
+        try (PreparedStatement query = connection.prepareStatement("SELECT " + bookColumns + " FROM books JOIN authors ON books.authorID = authors.authorID WHERE bookID = ? AND libraryID = ?")) {
             query.setInt(1, bookID);
             query.setInt(2, activeLibraryID);
             ResultSet resultSet = query.executeQuery();
@@ -182,18 +181,20 @@ public class libraryDatabase {
         } while (bookIDExists(uniqueID));
         book.setBookID(uniqueID);
 
+        int authorID = getAuthorID(book.getAuthorFirstName(), book.getAuthorLastName());
+
         try (PreparedStatement insert = connection.prepareStatement(
-                "INSERT INTO books (" + bookColumns + ", libraryID) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
+                "INSERT INTO books (bookID, bookTitle, authorID, bookGenre, bookSubGenre, "
+                        + "readingStatus, bookSummary, bookRating, libraryID) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
             insert.setInt(1, book.getBookID());
             insert.setString(2, book.getBookTitle());
-            insert.setString(3, book.getAuthorFirstName());
-            insert.setString(4, book.getAuthorLastName());
-            insert.setString(5, book.getBookGenre());
-            insert.setString(6, book.getBookSubGenre());
-            insert.setString(7, book.getReadingStatus());
-            insert.setString(8, book.getBookSummary());
-            insert.setDouble(9, book.getBookRating());
-            insert.setInt(10, activeLibraryID);
+            insert.setInt(3, authorID);
+            insert.setString(4, book.getBookGenre());
+            insert.setString(5, book.getBookSubGenre());
+            insert.setString(6, book.getReadingStatus());
+            insert.setString(7, book.getBookSummary());
+            insert.setDouble(8, book.getBookRating());
+            insert.setInt(9, activeLibraryID);
             insert.executeUpdate();
         }
         return book;
@@ -206,21 +207,22 @@ public class libraryDatabase {
      * @throws SQLException if the changes can't be saved
      */
     public void updateBook(bookDetails book) throws SQLException {
+        int authorID = getAuthorID(book.getAuthorFirstName(), book.getAuthorLastName());
+
         try (PreparedStatement update = connection.prepareStatement(
-                "UPDATE books SET bookTitle = ?, authorFirstName = ?, authorLastName = ?, bookGenre = ?, "
+                "UPDATE books SET bookTitle = ?, authorID = ?, bookGenre = ?, "
                         + "bookSubGenre = ?, readingStatus = ?, bookSummary = ?, bookRating = ? "
                         + "WHERE bookID = ? AND libraryID = ?")) {
 
             update.setString(1, book.getBookTitle());
-            update.setString(2, book.getAuthorFirstName());
-            update.setString(3, book.getAuthorLastName());
-            update.setString(4, book.getBookGenre());
-            update.setString(5, book.getBookSubGenre());
-            update.setString(6, book.getReadingStatus());
-            update.setString(7, book.getBookSummary());
-            update.setDouble(8, book.getBookRating());
-            update.setInt(9, book.getBookID());
-            update.setInt(10, activeLibraryID);
+            update.setInt(2, authorID);
+            update.setString(3, book.getBookGenre());
+            update.setString(4, book.getBookSubGenre());
+            update.setString(5, book.getReadingStatus());
+            update.setString(6, book.getBookSummary());
+            update.setDouble(7, book.getBookRating());
+            update.setInt(8, book.getBookID());
+            update.setInt(9, activeLibraryID);
             update.executeUpdate();
         }
     }
@@ -296,6 +298,36 @@ public class libraryDatabase {
         try (PreparedStatement query = connection.prepareStatement("SELECT 1 FROM books WHERE bookID = ?")) {
             query.setInt(1, bookID);
             return query.executeQuery().next();
+        }
+    }
+    /**
+     * returns the author's ID from the authors table OR adds them as a new author if they are not
+     * in the database yet, so each author is only stored once
+     *
+     * @param firstName the author's first name
+     * @param lastName the author's last name
+     * @return the author's ID, the existing one OR the new one MySQL created
+     * @throws SQLException if the author can't be read or saved
+     */
+    private int getAuthorID(String firstName, String lastName) throws SQLException {
+        try (PreparedStatement query = connection.prepareStatement(
+                "SELECT authorID FROM authors WHERE authorFirstName = ? AND authorLastName = ?")) {
+            query.setString(1, firstName);
+            query.setString(2, lastName);
+            ResultSet resultSet = query.executeQuery();
+            if (resultSet.next()) {
+                return resultSet.getInt("authorID");
+            }
+        }
+
+        try (PreparedStatement insert = connection.prepareStatement(
+                "INSERT INTO authors (authorFirstName, authorLastName) VALUES (?, ?)", Statement.RETURN_GENERATED_KEYS)) {
+            insert.setString(1, firstName);
+            insert.setString(2, lastName);
+            insert.executeUpdate();
+            ResultSet newKeys = insert.getGeneratedKeys();
+            newKeys.next();
+            return newKeys.getInt(1);
         }
     }
 

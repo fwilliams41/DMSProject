@@ -13,10 +13,11 @@ import java.util.Scanner;
  * files using digitalLibrary and flair adds the colours
  *
  * CEN 3024 - Software Development 1
- * November 16, 2026
+ * December 10, 2026
  *
  * @author Francine Williams
  */
+
 public class libraryMenu {
 
     /**
@@ -666,4 +667,4 @@ public class libraryMenu {
         }
         return starSymbol + "(" + bookRating + " out of 5 stars)";
     }
-}
+}

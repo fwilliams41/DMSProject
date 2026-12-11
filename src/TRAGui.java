@@ -4,7 +4,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.io.File;
+import java.net.URL;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import javax.swing.*;
@@ -22,7 +22,7 @@ import javax.swing.table.TableRowSorter;
  * of typing their ID, and all updates appear in pop ups.
  *
  * CEN 3024 - Software Development 1
- * November 9, 2026
+ * December 10, 2026
  *
  * @author Francine Williams
  */
@@ -633,6 +633,10 @@ public class TRAGui {
         if (libraryName.isBlank()) {
             return;
         }
+        if (libraryName.length() > 100) {
+            showUpdate("Name Too Long", "Library names can only be up to 100 characters. Please shorten it!");
+            return;
+        }
 
         boolean isNewLibrary;
         try {
@@ -1142,11 +1146,11 @@ public class TRAGui {
      * @return the pixel book image OR NULL if bookImage.png isn't found
      */
     private ImageIcon loadPixelImage(int size) {
-        File imageFile = new File(System.getProperty("user.dir"), "bookImage.png");
-        if (!imageFile.exists()) {
+        URL imageURL = TRAGui.class.getResource("/bookImage.png");
+        if (imageURL == null) {
             return null;
         }
-        Image scaledImage = new ImageIcon(imageFile.getAbsolutePath()).getImage()
+        Image scaledImage = new ImageIcon(imageURL).getImage()
                 .getScaledInstance(size, size, Image.SCALE_REPLICATE);
         return new ImageIcon(scaledImage);
     }
@@ -1345,26 +1349,51 @@ public class TRAGui {
                 if (!saveButtonText.equals(choice)) {
                     return false;
                 }
-                String missingField = findMissingField();
-                if (missingField == null) {
+
+                ArrayList<String> longFields = findLongFields();
+                if (!longFields.isEmpty()) {
+                    showUpdate("Over Max Amount", String.join(", ", longFields) + " is too long. Please shorten it!");
+                    continue;
+                }
+
+                ArrayList<String> missingFields = findMissingField();
+                if (missingFields.isEmpty()) {
                     return true;
                 }
-                showUpdate("Missing Detail", missingField + " cannot be left blank. Please fill it in!");
+                showUpdate("Missing Detail", String.join(", ", missingFields) + " cannot be left blank. Please fill it in!");
             }
         }
 
         /**
-         * returns the name of the first required field left blank, or null if they're all filled in
+         * returns a list of all the blank fields, or an empty list if they're all filled in
          *
-         * @return the first blank field's name OR null if they're all filled in
+         * @return a list of the blank fields' names, empty if they're all filled in
          */
-        private String findMissingField() {
-            if (bookTitle().isBlank()) return "Title";
-            if (authorFirstName().isBlank()) return "Author's First Name";
-            if (authorLastName().isBlank()) return "Author's Last Name";
-            if (bookGenre().isBlank()) return "Genre";
-            if (bookSubGenre().isBlank()) return "Sub-Genre";
-            return null;
+        private ArrayList<String> findMissingField() {
+            ArrayList<String> missingFields = new ArrayList<>();
+            if(bookTitle().isBlank()) missingFields.add("Title");
+            if (authorFirstName().isBlank()) missingFields.add("Author's First Name");
+            if (authorLastName().isBlank()) missingFields.add("Author's Last Name");
+            if (bookGenre().isBlank()) missingFields.add("Genre");
+            if (bookSubGenre().isBlank()) missingFields.add("Sub-Genre");
+
+            return missingFields;
+        }
+
+        /**
+         * returns a list of all the fields that are longer than the max amount of characters set
+         *
+         * @return a list of the fields that are too long, empty if none are too long
+         */
+        private ArrayList<String> findLongFields() {
+            ArrayList<String> longFields = new ArrayList<>();
+            if (bookTitle().length() > 300) longFields.add("Title");
+            if (authorFirstName().length() > 100) longFields.add("Author's First Name");
+            if (authorLastName().length() > 100) longFields.add("Author's Last Name");
+            if (bookGenre().length() > 100) longFields.add("Genre");
+            if (bookSubGenre().length() > 100) longFields.add("Sub-Genre");
+
+            return longFields;
         }
 
         String bookTitle() { return cleanInput(titleField.getText()); }
@@ -1819,4 +1848,4 @@ public class TRAGui {
             SwingUtilities.invokeLater(gui::connectToDatabase);
         });
     }
-}
+}
